@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringo Rimér · Jetsurf</title>
+<meta name="description" content="Ringo Rimér tävlar i Jetsurf och MotoSurf. Följ resan på Instagram @ringozrimer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rak, ung, full fart. En idrottare på väg uppåt.
+   IDEA: en startnummerlapp och en vattenyta. Sidan beter sig som en tävlingsaffisch.
+   PICTURE: stora vågor i lager med skumtoppar och fartlinjer, startnummer i hörnet.
+   COLOUR and TYPE: djuphav #04121f, sjöblått #0b4f6c, signalorange #ff6a1a, vitt skum. Anton och Inter.
+   LAYOUT: affisch överst, sedan om, säsong och följ med på samma vänsteraxel. */
+:root{color-scheme:dark;--bg:#04121f;--sea:#0b4f6c;--sea2:#0e6b8f;--ink:#f2f7fa;--mute:#9fb8c6;--sig:#ff6a1a;--line:#173247}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--sig);color:#1a0800;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+header{position:absolute;top:0;left:0;right:0;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.mark{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.04em;text-decoration:none}
+.mark b{color:var(--sig);font-weight:400}
+header a.ig{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
+
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(180deg,#071d30 0%,#0b3a55 55%,#0b4f6c 100%)}
+.hero svg.sea{position:absolute;inset:auto 0 0 0;width:100%;height:62%}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,90px);width:100%}
+.bib{position:absolute;right:max(5vw,18px);top:100px;z-index:2;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 18px 10px;transform:rotate(4deg);box-shadow:0 18px 40px rgba(0,0,0,.35);text-align:center}
+.bib small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em}
+.bib span{font-family:Anton,sans-serif;font-size:56px;line-height:1;color:var(--sig)}
+.hero .kick{font-weight:700;color:var(--sig);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(64px,13vw,168px);line-height:1.04}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero p.lead{font-size:clamp(17px,1.8vw,20px);color:#d5e4ec;max-width:46ch;margin:22px 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){.w1{animation:drift 9s ease-in-out infinite alternate}.w2{animation:drift 12s ease-in-out infinite alternate-reverse}@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}}
+
+section{padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+section h2{font-size:clamp(40px,5vw,64px)}
+section h2 b{color:var(--sig);font-weight:400}
+.body p{font-size:18px;color:#d5e4ec;margin-bottom:16px;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.fact{background:#081c2e;border:1px solid var(--line);border-radius:14px;padding:18px}
+.fact b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase}
+.fact span{font-size:14px;color:var(--mute)}
+
+.season{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.season li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px;background:#081c2e;border:1px solid var(--line);border-radius:16px;align-items:center}
+.season time{font-family:Anton,sans-serif;font-size:24px;line-height:1.1;color:var(--sig);text-transform:uppercase}
+.season h3{margin:0 0 4px;font-size:19px}
+.season p{color:var(--mute);font-size:15px}
+
+.follow{background:var(--sig);color:#1a0800;border-top:0}
+.follow .two{align-items:center}
+.follow h2 b{color:#fff}
+.follow p{font-size:18px;max-width:46ch;margin-top:14px}
+.follow .btn{background:#04121f;color:#fff}
+.handle{font-family:Anton,sans-serif;font-size:clamp(34px,6vw,72px);line-height:1;text-decoration:none;display:block;word-break:break-word}
+
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.bib{top:86px;padding:10px 14px 8px}.bib span{font-size:40px}}
+@media(max-width:520px){.season li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#">RINGO<b>.</b>RIMÉR</a>
+    <a class="ig" href="https://www.instagram.com/ringozrimer/" target="_blank" rel="noopener">@ringozrimer</a>
+  </div>
+</header>
+
+<section class="hero" aria-label="Ringo Rimér">
+  <div class="bib" aria-hidden="true"><small>JETSURF</small><span>RR</span></div>
+  <svg class="sea" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e6b8f"/><stop offset="1" stop-color="#04121f"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4f6c"/><stop offset="1" stop-color="#04121f"/></linearGradient>
+    </defs>
+    <g class="w1"><path d="M0 150 C160 90 300 200 480 150 S800 80 980 140 S1300 210 1500 130 L1500 520 L0 520Z" fill="url(#g1)" opacity=".75"/>
+      <path d="M0 150 C160 90 300 200 480 150 S800 80 980 140 S1300 210 1500 130" fill="none" stroke="#e8f4f8" stroke-width="3" opacity=".55"/></g>
+    <g class="w2"><path d="M-60 260 C120 210 280 320 470 270 S820 190 1010 250 S1330 330 1520 250 L1520 520 L-60 520Z" fill="url(#g2)"/>
+      <path d="M-60 260 C120 210 280 320 470 270 S820 190 1010 250 S1330 330 1520 250" fill="none" stroke="#f2f7fa" stroke-width="4" opacity=".7"/></g>
+    <g stroke="#ff6a1a" stroke-width="4" stroke-linecap="round" opacity=".9">
+      <line x1="860" y1="215" x2="1160" y2="200"/><line x1="900" y1="240" x2="1250" y2="232"/><line x1="950" y1="265" x2="1180" y2="262"/>
+    </g>
+    <g fill="#f2f7fa" opacity=".85">
+      <circle cx="830" cy="222" r="6"/><circle cx="812" cy="236" r="4"/><circle cx="845" cy="246" r="5"/><circle cx="800" cy="214" r="3"/><circle cx="822" cy="256" r="3"/>
+    </g>
+    <path d="M-60 380 C200 340 420 430 700 390 S1150 330 1520 400 L1520 520 L-60 520Z" fill="#04121f"/>
+  </svg>
+  <div class="wrap">
+    <p class="kick">Jetsurf · MotoSurf</p>
+    <h1>Ringo<br><em>Rimér</em></h1>
+    <p class="lead">Motoriserad surfbräda, full gas och tävlingar runt om i världen. Här är resan, heat för heat.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.instagram.com/ringozrimer/" target="_blank" rel="noopener">Följ på Instagram</a>
+      <a class="btn ghost" href="#sasong">Säsongen</a>
+    </div>
+  </div>
+</section>
+
+<section id="om">
+  <div class="wrap two">
+    <h2>Vem är<br><b>Ringo?</b></h2>
+    <div class="body">
+      <p>Ringo Rimér tävlar i Jetsurf och MotoSurf, en sport där du står på en surfbräda med motor och kör banlopp på vatten i hög fart.</p>
+      <p>Han kör internationellt och har tävlat både hemma i Stockholm och ute i Europa. Målet är enkelt: bli bättre för varje lopp.</p>
+      <div class="facts">
+        <div class="fact"><b>Jetsurf</b><span>Gren</span></div>
+        <div class="fact"><b>Stockholm</b><span>Hemmavatten</span></div>
+        <div class="fact"><b>Internationellt</b><span>Tävlar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sasong">
+  <div class="wrap two">
+    <h2>Säsongen<br><b>2026</b></h2>
+    <ul class="season">
+      <li><time>Juli</time><div><h3>MotoSurf World Championship, GP of Czechia</h3><p>Prag, Tjeckien</p></div></li>
+      <li><time>Augusti</time><div><h3>Jetsurf World Cup Stockholm</h3><p>Djurgårdsbrunnsviken, Stockholm. Gratis för publiken.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="follow" id="folj">
+  <div class="wrap two">
+    <div>
+      <h2>Häng<br><b>med</b></h2>
+      <p>Lopp, träning och allt som händer mellan heaten finns på Instagram. Sponsorer och samarbeten: skicka ett meddelande där.</p>
+    </div>
+    <div>
+      <a class="handle" href="https://www.instagram.com/ringozrimer/" target="_blank" rel="noopener">@ringozrimer</a>
+      <p style="margin-top:22px"><a class="btn" href="https://www.instagram.com/ringozrimer/" target="_blank" rel="noopener">Öppna Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Ringo Rimér</span><span>ringorimer.se</span></div>
+</footer>
+
+</body>
+</html>
